@@ -1,0 +1,296 @@
+﻿<Window x:Class="MessengerClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Messenger Client" Height="600" Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid>
+        <!-- Login Panel -->
+        <Grid x:Name="LoginPanel" Visibility="Visible">
+            <Border Background="White" 
+                    CornerRadius="10" 
+                    MaxWidth="400" 
+                    MaxHeight="300"
+                    Padding="40"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="20" ShadowDepth="0" Opacity="0.2"/>
+                </Border.Effect>
+
+                <StackPanel>
+                    <TextBlock Text="WELCOME TO MESSENGER" 
+                               FontSize="20" 
+                               FontWeight="Bold" 
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,30"/>
+
+                    <TextBlock Text="Server Address:" 
+                               Margin="0,0,0,5"/>
+                    <TextBox x:Name="ServerAddressTextBox" 
+                             Text="localhost"
+                             Padding="8"
+                             Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Port:" 
+                               Margin="0,0,0,5"/>
+                    <TextBox x:Name="PortTextBox" 
+                             Text="5555"
+                             Padding="8"
+                             Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Username:" 
+                               Margin="0,0,0,5"/>
+                    <TextBox x:Name="UsernameTextBox" 
+                             Padding="8"
+                             Margin="0,0,0,20"/>
+
+                    <Button x:Name="LoginButton" 
+                            Content="Login" 
+                            Click="LoginButton_Click"
+                            Background="#007ACC"
+                            Foreground="White"
+                            Padding="15,10"
+                            FontSize="14"
+                            FontWeight="Bold"
+                            BorderThickness="0"
+                            Cursor="Hand"/>
+
+                    <TextBlock x:Name="LoginErrorText" 
+                               Foreground="Red" 
+                               Margin="0,10,0,0"
+                               TextWrapping="Wrap"
+                               Visibility="Collapsed"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Main Panel -->
+        <Grid x:Name="MainPanel" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Background="#007ACC" Padding="20,0">
+                <Grid>
+                    <TextBlock x:Name="HeaderText" 
+                               Text="MAIN MENU" 
+                               FontSize="18" 
+                               FontWeight="Bold" 
+                               Foreground="White"
+                               VerticalAlignment="Center"/>
+                    <Button x:Name="LogoutButton" 
+                            Content="Logout" 
+                            Click="LogoutButton_Click"
+                            HorizontalAlignment="Right"
+                            Background="#005A9E"
+                            Foreground="White"
+                            Padding="15,8"
+                            BorderThickness="0"
+                            Cursor="Hand"/>
+                </Grid>
+            </Border>
+
+            <!-- Content Area -->
+            <Grid Grid.Row="1" Margin="20">
+                <!-- Menu Panel -->
+                <StackPanel x:Name="MenuPanel" Visibility="Visible">
+                    <Button Content="1. Send a message" 
+                            Click="SendMessageButton_Click"
+                            Style="{StaticResource MenuButtonStyle}"
+                            Margin="0,10,0,10"/>
+                    <Button Content="2. View my messages" 
+                            Click="ViewMessagesButton_Click"
+                            Style="{StaticResource MenuButtonStyle}"
+                            Margin="0,0,0,10"/>
+                    <Button Content="3. View unread messages" 
+                            Click="ViewUnreadButton_Click"
+                            Style="{StaticResource MenuButtonStyle}"
+                            Margin="0,0,0,10"/>
+                    <Button Content="4. Delete a message" 
+                            Click="DeleteMessageButton_Click"
+                            Style="{StaticResource MenuButtonStyle}"/>
+                </StackPanel>
+
+                <!-- Send Message Panel -->
+                <Grid x:Name="SendMessagePanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="SEND MESSAGE" 
+                               FontSize="18" 
+                               FontWeight="Bold" 
+                               Margin="0,0,0,20"/>
+
+                    <StackPanel Grid.Row="1">
+                        <TextBlock Text="Select recipient:" Margin="0,0,0,10"/>
+                        <ComboBox x:Name="RecipientComboBox" 
+                                  Padding="8" 
+                                  Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Message:" Margin="0,0,0,10"/>
+                        <TextBox x:Name="MessageTextBox" 
+                                 TextWrapping="Wrap" 
+                                 AcceptsReturn="True"
+                                 Height="150" 
+                                 Padding="8"
+                                 VerticalScrollBarVisibility="Auto"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                        <Button Content="Send" 
+                                Click="ConfirmSendButton_Click"
+                                Background="#28A745"
+                                Foreground="White"
+                                Padding="20,10"
+                                Margin="0,0,10,0"
+                                BorderThickness="0"
+                                Cursor="Hand"/>
+                        <Button Content="Cancel" 
+                                Click="BackToMenuButton_Click"
+                                Background="#6C757D"
+                                Foreground="White"
+                                Padding="20,10"
+                                BorderThickness="0"
+                                Cursor="Hand"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- View Messages Panel -->
+                <Grid x:Name="ViewMessagesPanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock x:Name="MessagesHeaderText" 
+                               Text="MY MESSAGES" 
+                               FontSize="18" 
+                               FontWeight="Bold" 
+                               Margin="0,0,0,20"/>
+
+                    <DataGrid x:Name="MessagesDataGrid" 
+                              Grid.Row="1"
+                              AutoGenerateColumns="False" 
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              MouseDoubleClick="MessagesDataGrid_MouseDoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="From" Binding="{Binding Sender}" Width="150"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="100"/>
+                            <DataGridTextColumn Header="Date" Binding="{Binding FormattedDate}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Button Grid.Row="2" 
+                            Content="Back to Menu" 
+                            Click="BackToMenuButton_Click"
+                            Background="#6C757D"
+                            Foreground="White"
+                            Padding="20,10"
+                            Margin="0,20,0,0"
+                            HorizontalAlignment="Left"
+                            BorderThickness="0"
+                            Cursor="Hand"/>
+                </Grid>
+
+                <!-- Read Message Panel -->
+                <Grid x:Name="ReadMessagePanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="MESSAGE" 
+                               FontSize="18" 
+                               FontWeight="Bold" 
+                               Margin="0,0,0,20"/>
+
+                    <Border Grid.Row="1" 
+                            Background="White" 
+                            BorderBrush="#CCCCCC" 
+                            BorderThickness="1" 
+                            Padding="20">
+                        <StackPanel>
+                            <TextBlock x:Name="MessageFromText" FontWeight="Bold" Margin="0,0,0,5"/>
+                            <TextBlock x:Name="MessageToText" FontWeight="Bold" Margin="0,0,0,5"/>
+                            <TextBlock x:Name="MessageDateText" FontWeight="Bold" Margin="0,0,0,20"/>
+                            <Separator Margin="0,0,0,20"/>
+                            <TextBox x:Name="MessageContentText" 
+                                     TextWrapping="Wrap" 
+                                     IsReadOnly="True"
+                                     BorderThickness="0"
+                                     Background="Transparent"
+                                     VerticalScrollBarVisibility="Auto"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Button Grid.Row="2" 
+                            Content="Back" 
+                            Click="BackToMessagesButton_Click"
+                            Background="#6C757D"
+                            Foreground="White"
+                            Padding="20,10"
+                            Margin="0,20,0,0"
+                            HorizontalAlignment="Left"
+                            BorderThickness="0"
+                            Cursor="Hand"/>
+                </Grid>
+
+                <!-- Delete Message Panel -->
+                <Grid x:Name="DeleteMessagePanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="DELETE MESSAGE" 
+                               FontSize="18" 
+                               FontWeight="Bold" 
+                               Margin="0,0,0,20"/>
+
+                    <DataGrid x:Name="DeleteMessagesDataGrid" 
+                              Grid.Row="1"
+                              AutoGenerateColumns="False" 
+                              IsReadOnly="True"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="From" Binding="{Binding Sender}" Width="150"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="100"/>
+                            <DataGridTextColumn Header="Date" Binding="{Binding FormattedDate}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,20,0,0">
+                        <Button Content="Delete Selected" 
+                                Click="ConfirmDeleteButton_Click"
+                                Background="#DC3545"
+                                Foreground="White"
+                                Padding="20,10"
+                                Margin="0,0,10,0"
+                                BorderThickness="0"
+                                Cursor="Hand"/>
+                        <Button Content="Back to Menu" 
+                                Click="BackToMenuButton_Click"
+                                Background="#6C757D"
+                                Foreground="White"
+                                Padding="20,10"
+                                BorderThickness="0"
+                                Cursor="Hand"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
